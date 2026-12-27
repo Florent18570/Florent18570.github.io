@@ -1,0 +1,26 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "fr.mijoter.app.essai",
+      "sha256_cert_fingerprints": [
+        "92:84:6F:97:AA:BE:59:AC:04:7F:A6:B6:1E:55:14:34:5C:B5:4C:8C:0F:8A:D6:98:40:46:FC:23:CB:B2:81:81"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "fr.mijoter.app",
+      "sha256_cert_fingerprints": [
+        "99:46:63:E3:25:D9:51:65:D2:25:C9:23:98:EE:12:10:89:2F:44:0A:36:AA:95:D8:0C:33:DD:FE:37:22:3B:E0"
+      ]
+    }
+  }
+]

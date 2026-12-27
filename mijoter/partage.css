@@ -1,0 +1,322 @@
+/* Le site de partage de Mijoter : une recette, lisible sur un téléphone. */
+
+:root {
+  --vert: #1f5643;
+  --vert-fonce: #123d2f;
+  --creme: #fbf8f1;
+  --carte: #ffffff;
+  --encre: #092d23;
+  --doux: #52625b;
+  --trait: #ece6d8;
+  --orange: #d6612a;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--creme);
+  color: var(--encre);
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 640px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding-bottom: 40px;
+  background: var(--creme);
+}
+
+.bandeau {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--vert);
+  color: #fffaf0;
+}
+
+.bandeau a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  font-weight: 800;
+  font-size: 19px;
+  text-decoration: none;
+}
+
+.bandeau img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+
+.photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  max-height: 46vh;
+  width: 100%;
+  overflow: hidden;
+  background-color: #f0d3b8;
+  background-position: center;
+  background-size: cover;
+  font-size: 88px;
+}
+
+.photo--image .photo__emoji {
+  display: none;
+}
+
+.contenu {
+  position: relative;
+  margin-top: -26px;
+  padding: 24px 20px 0;
+  border-radius: 26px 26px 0 0;
+  background: var(--creme);
+}
+
+h1 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.infos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.infos li {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #ede7da;
+  color: #2f4a3f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.auteur {
+  margin: 10px 0 0;
+  color: var(--doux);
+  font-size: 13.5px;
+}
+
+.description {
+  margin: 14px 0 0;
+  color: #2f4a3f;
+  font-size: 15px;
+}
+
+.appli {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 18px 0 4px;
+  padding: 14px;
+  border-radius: 18px;
+  background: #e6f0e1;
+}
+
+.appli__bouton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.appli p {
+  margin: 0;
+  color: #1f5643;
+  font-size: 13.5px;
+  text-align: center;
+}
+
+h2 {
+  margin: 26px 0 10px;
+  color: var(--doux);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ingredients {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--trait);
+  border-radius: 18px;
+  background: var(--carte);
+  list-style: none;
+}
+
+.ingredients li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-top: 1px solid var(--trait);
+  font-size: 15px;
+}
+
+.ingredients li:first-child {
+  border-top: 0;
+}
+
+.ingredients .emoji {
+  width: 26px;
+  font-size: 20px;
+  text-align: center;
+}
+
+.ingredients .nom {
+  flex: 1;
+}
+
+.ingredients .quantite {
+  color: var(--doux);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.etapes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+}
+
+.etapes li {
+  position: relative;
+  margin-top: 10px;
+  padding: 14px 14px 14px 56px;
+  border: 1px solid var(--trait);
+  border-radius: 18px;
+  background: var(--carte);
+  counter-increment: etape;
+}
+
+.etapes li::before {
+  content: counter(etape);
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--vert);
+  color: #fffaf0;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.etapes strong {
+  display: block;
+  font-size: 15.5px;
+}
+
+.etapes p {
+  margin: 4px 0 0;
+  color: #2f4a3f;
+  font-size: 14.5px;
+}
+
+.etapes .minutes {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #fbe3d5;
+  color: #a0461b;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.pied {
+  margin: 30px 20px 0;
+  color: var(--doux);
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.pied a {
+  color: var(--vert);
+}
+
+.vide {
+  padding: 60px 24px;
+  text-align: center;
+}
+
+.vide .grand {
+  font-size: 64px;
+}
+
+/* L'accueil du site */
+.accueil {
+  padding: 48px 24px 24px;
+  text-align: center;
+}
+
+.accueil img {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+}
+
+.accueil h1 {
+  margin-top: 18px;
+  font-size: 34px;
+}
+
+.accueil p {
+  margin: 10px auto 0;
+  max-width: 420px;
+  color: #2f4a3f;
+  font-size: 16px;
+}
+
+.accueil .bientot {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--vert);
+  color: #fffaf0;
+  font-weight: 700;
+}
+
+/* Les pages de texte : confidentialité, suppression du compte. */
+.lettre { max-width: 660px; margin: 0 auto; padding: 28px 20px 40px; line-height: 1.6; }
+.lettre h1 { margin: 0 0 6px; font-size: 27px; line-height: 1.2; }
+.lettre h2 { margin: 30px 0 6px; color: #12342a; font-size: 18px; letter-spacing: 0; text-transform: none; }
+.lettre a { color: #1f5643; }
+.lettre p { margin: 0 0 10px; }
+.lettre ul { margin: 8px 0 12px; padding-left: 20px; }
+.lettre li { margin: 0 0 8px; }
+.lettre__date { color: #55645c; }
+.lettre ul.lettre__bref { padding: 16px 18px 10px 36px; border-radius: 16px; background: #e4efe0; font-weight: 600; }
