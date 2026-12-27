@@ -80,7 +80,10 @@
           aliments[e[0]] ||
           (typeof e[3] === "string" ? [e[3].slice(0, 120), typeof e[4] === "string" ? e[4].slice(0, 8) : "•"] : [String(e[0]).replace(/-/g, " "), "•"]);
         return [connu[1], connu[0], typeof e[1] === "number" ? libelleQuantite(e[1], e[2]) : ""];
-      }),
+      }).concat((Array.isArray(p.aussi) ? p.aussi : []).slice(0, 40).filter(function (x) { return Array.isArray(x) && texte(x[0], 120); }).map(function (x) {
+        // Le sel « au goût », un ingrédient que l'appli ne compte pas : à montrer quand même.
+        return ["•", texte(x[0], 120), ""];
+      })),
       etapes: (Array.isArray(p.etapes) ? p.etapes : []).slice(0, 40).map(function (e) {
         return [texte(e[0], 200), texte(e[1], 2000), typeof e[2] === "number" ? e[2] : 0];
       }),
