@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<script>
+/* « ?ordi » : la version ordinateur sur un petit écran, le temps de cet onglet. « ?telephone » : retour à la normale. */
+try {
+  if (/[?&]ordi\b/.test(location.search)) sessionStorage.setItem("mijoter.ordi", "1");
+  if (/[?&]telephone\b/.test(location.search)) sessionStorage.removeItem("mijoter.ordi");
+  if (sessionStorage.getItem("mijoter.ordi")) document.querySelector('meta[name="viewport"]').setAttribute("content", "width=1280");
+} catch (e) {}
+</script>
 <title>Mijoter : ce soir, on mange quoi ?</title>
 <meta name="description" content="Ta semaine de repas, tes recettes, ta liste de courses et ton frigo au même endroit. Sur ton téléphone et sur ton ordinateur.">
 <!-- Le temps de l'essai. À retirer le jour où tout le monde peut entrer. -->
@@ -34,7 +42,7 @@
 @keyframes mijote{50%{transform:translateY(-5px) rotate(-2deg)}}
 @media (prefers-reduced-motion:reduce){#attente img{animation:none}}
 </style>
-<link rel="stylesheet" href="f/mijoter-RCF4BJ7N.css">
+<link rel="stylesheet" href="f/mijoter-TBDMUQ6D.css">
 </head>
 <body>
 <div id="attente" role="status"><img src="icones/192.png" alt=""><span>Ça mijote…</span></div>
@@ -44,6 +52,6 @@
 /* Un navigateur trop vieux (iPhone d'avant iOS 16.4) : on le dit, plutôt que de laisser mijoter pour rien. */
 try { new RegExp("(?<!a)b"); } catch (e) { document.querySelector("#attente span").textContent = "Mijoter a besoin d’un navigateur plus récent. Mets ton appareil à jour (sur iPhone : iOS 16.4 ou plus), puis reviens."; document.querySelector("#attente").style.padding = "0 32px"; document.querySelector("#attente").style.textAlign = "center"; }
 </script>
-<script src="f/mijoter-MH4ELMHL.js" defer></script>
+<script src="f/mijoter-FU5O3GR6.js" defer></script>
 </body>
 </html>
