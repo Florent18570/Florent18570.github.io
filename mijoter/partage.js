@@ -112,9 +112,14 @@
       bloc.appendChild(lien);
       bloc.appendChild(el("p", "", "Tu as l’appli ? La recette s’y ouvre, prête à planifier."));
     } else {
-      bloc.appendChild(el("p", "", sansAppli
-        ? "Mijoter n’est pas encore sur ce téléphone : elle arrive bientôt sur le Play Store."
-        : "Mijoter, l’appli qui répond à « ce soir, on mange quoi ? », arrive bientôt sur le Play Store."));
+      // Pas d'appli ici (iPhone, ordinateur) : la recette s'ouvre dans Mijoter sur le web. Une recette personnelle, elle, vit dans son lien.
+      var morceaux = location.pathname.split("/r/"), id = (morceaux[1] || "").replace(/\/.*$/, "");
+      if (id && id !== "perso") {
+        var site = el("a", "appli__bouton", "Ouvrir dans Mijoter");
+        site.href = morceaux[0] + "/#/recette/" + encodeURIComponent(id);
+        bloc.appendChild(site);
+      }
+      bloc.appendChild(el("p", "", "Mijoter range tes repas sur la semaine, et la liste de courses s’écrit toute seule."));
     }
     return bloc;
   }

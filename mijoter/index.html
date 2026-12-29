@@ -2,28 +2,48 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>Mijoter : ce soir, on mange quoi ?</title>
-<meta name="description" content="Ce soir, on mange quoi ? Mijoter répond avec ce qu'il y a dans ton frigo.">
-<meta name="theme-color" content="#1f5643">
-<meta property="og:type" content="article">
+<meta name="description" content="Ta semaine de repas, tes recettes, ta liste de courses et ton frigo au même endroit. Sur ton téléphone et sur ton ordinateur.">
+<!-- Le temps de l'essai. À retirer le jour où tout le monde peut entrer. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#246349">
+<link rel="canonical" href="https://florent18570.github.io/mijoter/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icones/onglet.png">
+<link rel="apple-touch-icon" href="icones/apple.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mijoter">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="Mijoter">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Mijoter">
-<meta property="og:description" content="Ce soir, on mange quoi ? Mijoter répond avec ce qu'il y a dans ton frigo.">
+<meta property="og:title" content="Mijoter : ce soir, on mange quoi ?">
+<meta property="og:description" content="Ta semaine de repas, tes recettes, ta liste de courses et ton frigo au même endroit.">
 <meta property="og:image" content="https://florent18570.github.io/mijoter/og.png">
 <meta property="og:url" content="https://florent18570.github.io/mijoter/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="/mijoter/icone.png">
-<link rel="apple-touch-icon" href="/mijoter/icone.png">
-<link rel="stylesheet" href="/mijoter/partage.css">
+<link rel="preload" href="f/poppins-latin-400-normal-SFWTNBQB.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/poppins-latin-600-normal-3BUSBBSI.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/unbounded-latin-700-normal-FD5SSX56.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+#attente{position:fixed;inset:0;z-index:99999;display:grid;place-content:center;justify-items:center;gap:14px;background:#1f5643;color:#fefcf5;font:600 15px/1.4 Poppins,system-ui,sans-serif;transition:opacity .35s}
+#attente img{width:112px;height:112px;border-radius:30px;animation:mijote 1.5s ease-in-out infinite}
+#attente.parti{opacity:0;pointer-events:none}
+@keyframes mijote{50%{transform:translateY(-5px) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){#attente img{animation:none}}
+</style>
+<link rel="stylesheet" href="f/mijoter-RCF4BJ7N.css">
 </head>
 <body>
-<div class="page">
-<header class="bandeau"><a href="/mijoter/"><img src="/mijoter/icone.png" alt="">Mijoter</a></header>
-<main class="accueil"><img src="/mijoter/icone.png" alt=""><h1>Mijoter</h1><p>Ce soir, on mange quoi ? Mijoter répond avec ce qu’il y a dans ton frigo, pour moins jeter et moins réfléchir.</p><span class="bientot">Bientôt sur le Play Store</span></main>
-<footer class="pied">Recette partagée depuis <a href="/mijoter/">Mijoter</a>. <a href="/mijoter/confidentialite/">Confidentialité</a></footer>
-</div>
-
+<div id="attente" role="status"><img src="icones/192.png" alt=""><span>Ça mijote…</span></div>
+<div id="racine"></div>
+<noscript><p style="position:fixed;inset:0;z-index:100000;margin:0;padding:20vh 24px;background:#1f5643;color:#fefcf5;text-align:center">Mijoter a besoin de JavaScript pour fonctionner. Active-le dans ton navigateur, puis recharge la page.</p></noscript>
+<script>
+/* Un navigateur trop vieux (iPhone d'avant iOS 16.4) : on le dit, plutôt que de laisser mijoter pour rien. */
+try { new RegExp("(?<!a)b"); } catch (e) { document.querySelector("#attente span").textContent = "Mijoter a besoin d’un navigateur plus récent. Mets ton appareil à jour (sur iPhone : iOS 16.4 ou plus), puis reviens."; document.querySelector("#attente").style.padding = "0 32px"; document.querySelector("#attente").style.textAlign = "center"; }
+</script>
+<script src="f/mijoter-MH4ELMHL.js" defer></script>
 </body>
 </html>

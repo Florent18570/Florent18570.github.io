@@ -1,0 +1,23 @@
+{
+  "name": "Mijoter : ce soir, on mange quoi ?",
+  "short_name": "Mijoter",
+  "description": "Le planning de la semaine, les recettes, la liste de courses et le frigo, au même endroit.",
+  "lang": "fr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1f5643",
+  "theme_color": "#246349",
+  "categories": ["food", "lifestyle"],
+  "icons": [
+    { "src": "icones/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/masque-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Les courses", "url": "./#/courses", "icons": [{ "src": "icones/192.png", "sizes": "192x192" }] },
+    { "name": "Ma semaine", "url": "./#/semaine", "icons": [{ "src": "icones/192.png", "sizes": "192x192" }] }
+  ]
+}

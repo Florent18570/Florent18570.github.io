@@ -1,5 +1,12 @@
 /* Le site de partage de Mijoter : une recette, lisible sur un téléphone. */
 
+/* Nos dessins, là où un caractère à nous se présente. */
+@font-face {
+  font-family: "Mijoter Dessins";
+  src: url("dessins.woff2") format("woff2");
+  unicode-range: U+E000-F8FF;
+}
+
 :root {
   --vert: #1f5643;
   --vert-fonce: #123d2f;
@@ -24,7 +31,7 @@ body {
   margin: 0;
   background: var(--creme);
   color: var(--encre);
-  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  font-family: "Mijoter Dessins", "Poppins", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   line-height: 1.5;
 }
 
