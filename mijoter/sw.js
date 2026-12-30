@@ -1,6 +1,6 @@
 /* Le site marche aussi sans réseau (au fond du supermarché). La page vient du réseau quand il répond : elle est toujours à jour. */
-const CACHE = "mijoter-3e60d0e5";
-const FICHIERS = ["./","f/affiche-H5YPJWRU.webp","f/dessins-bfe217c3.woff2","f/dessins-fe6c8d5c.woff2","f/mijoter-GVCMMIQP.js","f/mijoter-OH3JKQYP.css","f/poppins-latin-400-normal-SFWTNBQB.woff2","f/poppins-latin-500-normal-O53RGPUQ.woff2","f/poppins-latin-600-normal-3BUSBBSI.woff2","f/unbounded-latin-600-normal-PQ76JBZT.woff2","f/unbounded-latin-700-normal-FD5SSX56.woff2","icones/192.png","icones/512.png","icones/apple.png","icones/masque-512.png","icones/onglet.png","manifest.webmanifest"];
+const CACHE = "mijoter-1466c152";
+const FICHIERS = ["./","f/affiche-H5YPJWRU.webp","f/dessins-bfe217c3.woff2","f/dessins-fe6c8d5c.woff2","f/mijoter-7IH2KAEC.js","f/mijoter-TM33WBYS.css","f/poppins-latin-400-normal-SFWTNBQB.woff2","f/poppins-latin-500-normal-O53RGPUQ.woff2","f/poppins-latin-600-normal-3BUSBBSI.woff2","f/unbounded-latin-600-normal-PQ76JBZT.woff2","f/unbounded-latin-700-normal-FD5SSX56.woff2","icones/192.png","icones/512.png","icones/apple.png","icones/masque-512.png","icones/onglet.png","manifest.webmanifest"];
 const PLUS_TARD = ["f/moteur-3d-4123de9e.js","f/moteur-scan-325b0680.js","f/moteur-pdf-9d82dd7b.js","f/moteur-scan-98354cd6.wasm"];
 const PHOTOS = "mijoter-photos";
 
@@ -36,7 +36,7 @@ self.addEventListener("fetch", (e) => {
       );
       return;
     }
-    e.respondWith(caches.match(request, { ignoreSearch: true }).then((r) => r || fetch(request).then((f) => { if (f.ok && url.pathname.includes("/f/")) { const copie = f.clone(); caches.open(CACHE).then((c) => c.put(request, copie)); } return f; })));
+    e.respondWith(caches.match(request, { ignoreSearch: true }).then((r) => r || fetch(request).then((f) => { if (f.ok && /\/(f|photos)\//.test(url.pathname)) { const copie = f.clone(); caches.open(CACHE).then((c) => c.put(request, copie)); } return f; })));
     return;
   }
   // Les photos des plats déjà vues, pour les revoir sans réseau. Trois cents au plus.
