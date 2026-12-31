@@ -1,7 +1,7 @@
 /* Le site marche aussi sans réseau (au fond du supermarché). La page vient du réseau quand il répond : elle est toujours à jour. */
-const CACHE = "mijoter-4d331094";
-const FICHIERS = ["./","f/affiche-H5YPJWRU.webp","f/dessins-0c01ebb6.woff2","f/dessins-fe6c8d5c.woff2","f/mijoter-QVRWKBGO.js","f/mijoter-WI3GLAFA.css","f/poppins-latin-400-normal-SFWTNBQB.woff2","f/poppins-latin-500-normal-O53RGPUQ.woff2","f/poppins-latin-600-normal-3BUSBBSI.woff2","f/unbounded-latin-600-normal-PQ76JBZT.woff2","f/unbounded-latin-700-normal-FD5SSX56.woff2","icones/192.png","icones/512.png","icones/apple.png","icones/masque-512.png","icones/onglet.png","manifest.webmanifest"];
-const PLUS_TARD = ["f/moteur-3d-4123de9e.js","f/moteur-scan-325b0680.js","f/moteur-pdf-9d82dd7b.js","f/moteur-scan-98354cd6.wasm"];
+const CACHE = "mijoter-f073d2dc";
+const FICHIERS = ["./","f/affiche-H5YPJWRU.webp","f/dessins-0dbad30c.woff2","f/dessins-fe6c8d5c.woff2","f/mijoter-B5NW6SVY.css","f/mijoter-O5XEZFG5.js","f/poppins-latin-400-normal-SFWTNBQB.woff2","f/poppins-latin-500-normal-O53RGPUQ.woff2","f/poppins-latin-600-normal-3BUSBBSI.woff2","f/unbounded-latin-600-normal-PQ76JBZT.woff2","f/unbounded-latin-700-normal-FD5SSX56.woff2","icones/192.png","icones/512.png","icones/apple.png","icones/masque-512.png","icones/onglet.png","manifest.webmanifest"];
+const PLUS_TARD = ["f/moteur-3d-e1450d96.js","f/moteur-scan-325b0680.js","f/moteur-pdf-9d82dd7b.js","f/moteur-scan-98354cd6.wasm"];
 const PHOTOS = "mijoter-photos";
 
 self.addEventListener("install", (e) => {
